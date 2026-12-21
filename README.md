@@ -153,8 +153,12 @@ Apply optimization steps for raster data
 Apply the optimization steps according to the use case and create a [GeoParquet](https://geoparquet.org) using a recent version of [geoparquet-io](https://github.com/geoparquet/geoparquet-io/). Windows users may use the OSGeo4WShell provided by [QGIS](https://qgis.org).
 ```shell
 pip install geoparquet-io
-gpio convert input.shp output.parquet     # input formats: shp/gpkg/geojson/etc.
+gpio convert input.shp output.parquet --geoparquet-version 2.0     # input formats: shp/gpkg/geojson/etc.
 ```
+
+##### _Notes on geoparquet version_
+- since spring 2026 the major open source tools incl. QGIS-LTR _(QGIS v3.44.8, GDAL v3.13, pyarrow v21)_ support geoparquet version 2.0
+- to support legacy systems run w/o `--geoparquet-version`
 
 ## Point Cloud
 
